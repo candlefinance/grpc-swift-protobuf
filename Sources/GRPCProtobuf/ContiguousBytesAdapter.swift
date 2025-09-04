@@ -23,40 +23,32 @@ public import SwiftProtobuf  // internal but @usableFromInline
 /// This is necessary as `SwiftProtobufContiguousBytes` can't be the protocol in the gRPC API (as
 /// it'd require a dependency on Protobuf in the core package), and `GRPCContiguousBytes` can't
 /// refine `SwiftProtobufContiguousBytes` for the same reason.
-@usableFromInline
 @available(gRPCSwiftProtobuf 2.0, *)
 struct ContiguousBytesAdapter<
   Bytes: GRPCContiguousBytes
 >: GRPCContiguousBytes, SwiftProtobufContiguousBytes {
-  @usableFromInline
   var bytes: Bytes
 
-  @inlinable
   init(_ bytes: Bytes) {
     self.bytes = bytes
   }
 
-  @inlinable
   init(repeating: UInt8, count: Int) {
     self.bytes = Bytes(repeating: repeating, count: count)
   }
 
-  @inlinable
   init(_ sequence: some Sequence<UInt8>) {
     self.bytes = Bytes(sequence)
   }
 
-  @inlinable
   var count: Int {
     self.bytes.count
   }
 
-  @inlinable
   func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R {
     try self.bytes.withUnsafeBytes(body)
   }
 
-  @inlinable
   mutating func withUnsafeMutableBytes<R>(
     _ body: (UnsafeMutableRawBufferPointer) throws -> R
   ) rethrows -> R {

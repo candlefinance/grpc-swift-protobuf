@@ -26,7 +26,6 @@ public struct ProtobufSerializer<Message: SwiftProtobuf.Message>: GRPCCore.Messa
   ///
   /// - Parameter message: The message to serialize.
   /// - Returns: An array of serialized bytes representing the message.
-  @inlinable
   public func serialize<Bytes: GRPCContiguousBytes>(_ message: Message) throws -> Bytes {
     do {
       let adapter = try message.serializedBytes() as ContiguousBytesAdapter<Bytes>
@@ -50,7 +49,6 @@ public struct ProtobufDeserializer<Message: SwiftProtobuf.Message>: GRPCCore.Mes
   ///
   /// - Parameter serializedMessageBytes: The array of bytes to deserialize.
   /// - Returns: The deserialized message.
-  @inlinable
   public func deserialize<Bytes: GRPCContiguousBytes>(
     _ serializedMessageBytes: Bytes
   ) throws -> Message {
